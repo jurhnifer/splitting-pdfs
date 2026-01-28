@@ -1,0 +1,366 @@
+/* PDF Splitter — modern static UI */
+
+:root {
+  --bg0: #070a12;
+  --bg1: #0b1224;
+  --card: rgba(255, 255, 255, 0.06);
+  --card2: rgba(255, 255, 255, 0.08);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.7);
+  --muted2: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.12);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  --accent: #7c5cff;
+  --accent2: #3fe0d0;
+  --danger: #ff4d6d;
+  --ok: #33d17a;
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 900px at 30% 10%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(900px 700px at 80% 0%, rgba(63, 224, 208, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: -40vh -20vw;
+  background: radial-gradient(700px 500px at 10% 20%, rgba(124, 92, 255, 0.12), transparent 60%),
+    radial-gradient(600px 450px at 70% 30%, rgba(63, 224, 208, 0.12), transparent 60%);
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: 40px auto 60px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.logo {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.9), rgba(63, 224, 208, 0.9));
+  color: rgba(5, 7, 16, 0.92);
+  box-shadow: 0 12px 30px rgba(124, 92, 255, 0.25);
+}
+
+.header-text h1 {
+  margin: 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  letter-spacing: -0.02em;
+}
+
+.header-text p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.upload {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 14px;
+}
+
+#fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.dropzone {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 22px 16px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+  outline: none;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.dropzone.dragover {
+  background: rgba(124, 92, 255, 0.14);
+  border-color: rgba(124, 92, 255, 0.55);
+}
+
+.dropzone-title {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.dropzone-sub {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.filemeta {
+  display: grid;
+  gap: 6px;
+}
+
+.fileline {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.filelabel {
+  color: var(--muted2);
+}
+
+.filevalue {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: right;
+  word-break: break-word;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 14px;
+  padding: 14px;
+}
+
+.panel {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.row {
+  margin-bottom: 12px;
+}
+
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.radio input {
+  transform: translateY(2px);
+}
+
+.radio .hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted2);
+  font-size: 13px;
+}
+
+.radio code {
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.label {
+  display: block;
+  margin: 8px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.20);
+  color: var(--text);
+  padding: 12px 12px;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.input:focus {
+  border-color: rgba(124, 92, 255, 0.6);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.14);
+}
+
+.helper {
+  margin-top: 8px;
+  color: var(--muted2);
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 10px 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn.primary {
+  border-color: rgba(124, 92, 255, 0.5);
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.9), rgba(63, 224, 208, 0.75));
+  color: rgba(6, 7, 14, 0.92);
+}
+
+.status {
+  display: grid;
+  gap: 10px;
+}
+
+.status-line {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.20);
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.status-line.error {
+  border-color: rgba(255, 77, 109, 0.45);
+  background: rgba(255, 77, 109, 0.10);
+}
+
+.status-line.ok {
+  border-color: rgba(51, 209, 122, 0.35);
+  background: rgba(51, 209, 122, 0.10);
+}
+
+.progress {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.95), rgba(63, 224, 208, 0.9));
+  transition: width 180ms ease;
+}
+
+.status-note {
+  color: var(--muted2);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.faq {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.faq ul {
+  margin: 10px 0 0 18px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer {
+  margin-top: 14px;
+  color: var(--muted2);
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+

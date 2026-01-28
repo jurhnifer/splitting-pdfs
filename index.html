@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Splitter</title>
+    <meta
+      name="description"
+      content="Split and extract pages from PDFs in your browser. No uploads — everything stays on your device."
+    />
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Dependencies (CDN) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <main class="container">
+      <header class="header">
+        <div class="logo" aria-hidden="true">PDF</div>
+        <div class="header-text">
+          <h1>PDF Splitter</h1>
+          <p>Split a PDF into pages or extract selected pages — right in your browser.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="upload">
+          <input id="fileInput" type="file" accept="application/pdf" />
+          <label for="fileInput" id="dropZone" class="dropzone" tabindex="0" role="button">
+            <div class="dropzone-title">Drop a PDF here</div>
+            <div class="dropzone-sub">or click to choose a file</div>
+          </label>
+
+          <div class="filemeta" id="fileMeta" hidden>
+            <div class="fileline">
+              <span class="filelabel">File</span>
+              <span class="filevalue" id="fileName">—</span>
+            </div>
+            <div class="fileline">
+              <span class="filelabel">Pages</span>
+              <span class="filevalue" id="pageCount">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel">
+            <h2>Choose what to export</h2>
+
+            <div class="row">
+              <label class="radio">
+                <input type="radio" name="mode" value="extract" checked />
+                <span>
+                  <strong>Extract pages into 1 PDF</strong>
+                  <span class="hint">Example: <code>1-3,5,9</code></span>
+                </span>
+              </label>
+            </div>
+
+            <div class="row">
+              <label class="radio">
+                <input type="radio" name="mode" value="split" />
+                <span>
+                  <strong>Split into many PDFs (ZIP)</strong>
+                  <span class="hint">Exports every page as its own PDF inside a ZIP file</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="row" id="rangeRow">
+              <label for="rangeInput" class="label">Pages to extract</label>
+              <input
+                id="rangeInput"
+                class="input"
+                type="text"
+                placeholder="e.g. 1-3,5,9"
+                autocomplete="off"
+                inputmode="numeric"
+              />
+              <div class="helper" id="rangeHelper">
+                Use commas to separate pages/ranges. Pages start at 1.
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="runBtn" class="btn primary" disabled>Split PDF</button>
+              <button id="resetBtn" class="btn" disabled>Reset</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>Status</h2>
+            <div class="status" aria-live="polite">
+              <div class="status-line" id="statusLine">Choose a PDF to begin.</div>
+              <div class="progress" id="progressWrap" hidden>
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+              </div>
+              <div class="status-note">
+                Privacy: processing happens locally in your browser (no uploads).
+              </div>
+            </div>
+
+            <details class="faq">
+              <summary>Tips</summary>
+              <ul>
+                <li><strong>Large PDFs:</strong> splitting to ZIP can take a bit; keep this tab open.</li>
+                <li><strong>Selection:</strong> extract mode preserves page order you specify.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Made for quick, private PDF splitting.</span>
+      </footer>
+    </main>
+  </body>
+</html>
